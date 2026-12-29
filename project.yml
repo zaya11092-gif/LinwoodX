@@ -60,6 +60,8 @@ targets:
     sources:
       - path: ShareExtension
       - path: Shared
+      - path: LinwoodX/GXEntitlementsReader.m
+      - path: LinwoodX/GXEntitlementsReader.h
     settings:
       base:
         PRODUCT_BUNDLE_IDENTIFIER: com.linwoodx.app.share
