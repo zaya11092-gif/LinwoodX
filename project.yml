@@ -1,0 +1,76 @@
+# XcodeGen spec for LinwoodX — merged GestaltX + YumEdit + Linwood pipeline app.
+#
+# Build (any machine with Xcode 16+, or the bundled CI workflow):
+#   brew install xcodegen
+#   xcodegen
+#   xcodebuild -project LinwoodX.xcodeproj -scheme LinwoodX -configuration Release \
+#     -destination 'generic/platform=iOS' archive -archivePath build/LinwoodX.xcarchive CODE_SIGNING_ALLOWED=NO
+#   # then package the .app into an unsigned .ipa and sideload-sign with your cert.
+name: LinwoodX
+options:
+  bundleIdPrefix: com.linwoodx
+  deploymentTarget:
+    iOS: "26.0"
+  createIntermediateGroups: true
+settings:
+  base:
+    SWIFT_VERSION: "5.10"
+    CODE_SIGN_IDENTITY: ""
+    CODE_SIGNING_REQUIRED: "NO"
+    DEVELOPMENT_TEAM: ""
+targets:
+  LinwoodX:
+    type: application
+    platform: iOS
+    sources:
+      - path: LinwoodX
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.linwoodx.app
+        INFOPLIST_KEY_CFBundleDisplayName: LinwoodX
+        SWIFT_OBJC_BRIDGING_HEADER: "LinwoodX/LinwoodX-Bridging-Header.h"
+        CODE_SIGN_ENTITLEMENTS: LinwoodX.entitlements
+        INFOPLIST_KEY_UILaunchScreen_Generation: "YES"
+        INFOPLIST_KEY_UIApplicationSceneManifest_Generation: "YES"
+        INFOPLIST_KEY_LSApplicationCategoryType: "public.app-category.utilities"
+        TARGETED_DEVICE_FAMILY: "1,2"
+        OTHER_LDFLAGS: "-ObjC"
+    info:
+      path: LinwoodX/Info.plist
+      properties:
+        CFBundleURLTypes:
+          - CFBundleURLName: com.linwoodx.app
+            CFBundleURLSchemes: [linwoodx]
+        LSApplicationCategoryType: public.app-category.utilities
+        UIFileSharingEnabled: true
+        LSSupportsOpeningDocumentsInPlace: true
+        CFBundleDocumentTypes:
+          - LSItemContentTypes: [com.apple.xml-property-list, com.apple.property-list, public.data]
+            LSHandlerRank: Owner
+            LSItemContentTypesNote: MobileGestalt plist import
+        NSBonjourServices:
+          - _remotepairing-pairable-host._tcp
+    dependencies:
+      - target: LinwoodXShare
+        embed: true
+        codeSign: true
+  LinwoodXShare:
+    type: app-extension
+    platform: iOS
+    sources:
+      - path: ShareExtension
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.linwoodx.app.share
+        CODE_SIGN_ENTITLEMENTS: ShareExtension/LinwoodXShare.entitlements
+    info:
+      path: ShareExtension/Info.plist
+      properties:
+        NSExtension:
+          NSExtensionPointIdentifier: com.apple.share-services
+schemes:
+  LinwoodX:
+    build:
+      targets:
+        LinwoodX: all
+        LinwoodXShare: all

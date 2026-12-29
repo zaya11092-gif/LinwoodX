@@ -1,0 +1,31 @@
+name: Build unsigned IPA
+on:
+  workflow_dispatch:
+  push:
+    tags: ["v*"]
+
+jobs:
+  build:
+    runs-on: macos-15
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install xcodegen
+        run: brew install xcodegen
+      - name: Generate project
+        run: xcodegen
+      - name: Archive (unsigned)
+        run: |
+          xcodebuild -project LinwoodX.xcodeproj -scheme LinwoodX -configuration Release \
+            -destination 'generic/platform=iOS' archive -archivePath build/LinwoodX.xcarchive \
+            CODE_SIGNING_ALLOWED=NO CODE_SIGN_IDENTITY="" DEVELOPMENT_TEAM=""
+      - name: Package unsigned IPA
+        run: |
+          APP="build/LinwoodX.xcarchive/Products/Applications/LinwoodX.app"
+          mkdir -p build/Payload
+          cp -R "$APP" build/Payload/
+          cd build && zip -qry LinwoodX-unsigned.ipa Payload && cd ..
+          ls -la build/LinwoodX-unsigned.ipa
+      - uses: actions/upload-artifact@v4
+        with:
+          name: LinwoodX-unsigned-ipa
+          path: build/LinwoodX-unsigned.ipa
