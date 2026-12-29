@@ -59,6 +59,7 @@ targets:
     platform: iOS
     sources:
       - path: ShareExtension
+      - path: Shared
     settings:
       base:
         PRODUCT_BUNDLE_IDENTIFIER: com.linwoodx.app.share
