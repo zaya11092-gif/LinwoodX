@@ -67,7 +67,7 @@ enum LinwoodVerifier {
     static func mgDescription(_ key: String) -> String {
         guard let v = mgCopyAnswer(key) else { return "<no answer>" }
         let desc = CFCopyDescription(v)
-        let s = desc.takeRetainedValue() as NSString
+        let s = desc as NSString
         return s as String
     }
 
