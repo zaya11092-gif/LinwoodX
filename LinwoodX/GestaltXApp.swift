@@ -5,7 +5,7 @@
 
 import SwiftUI
 
-@main
+
 struct GestaltXApp: App {
     init() {
         // Re-consume imported sandbox-extension tokens before any device access.

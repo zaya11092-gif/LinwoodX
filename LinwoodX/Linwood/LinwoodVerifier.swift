@@ -52,9 +52,9 @@ enum LinwoodVerifier {
     static func mgCopyAnswer(_ key: String) -> CFTypeRef? {
         guard let handle = dlopen("/usr/lib/libMobileGestalt.dylib", RTLD_LAZY),
               let sym = dlsym(handle, "MGCopyAnswer") else { return nil }
-        typealias Fn = @convention(c) (CFStringRef, CFTypeRef?) -> CFTypeRef?
+        typealias Fn = @convention(c) (CFString, CFTypeRef?) -> CFTypeRef?
         let fn = unsafeBitCast(sym, to: Fn.self)
-        return fn(key as CFStringRef, nil)
+        return fn(key as CFString, nil)
     }
 
     static func mgBool(_ key: String) -> Bool? {
