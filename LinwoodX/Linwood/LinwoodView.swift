@@ -108,7 +108,7 @@ struct LinwoodView: View {
             .onAppear(perform: refresh)
             .sheet(isPresented: $showShare) {
                 if let url = payloadURLs.first {
-                    ShareSheet(items: payloadURLs.isEmpty ? [] : [url.deletingLastPathComponent()])
+                    LinwoodShareSheet(items: payloadURLs.isEmpty ? [] : [url.deletingLastPathComponent()])
                 }
             }
         }
@@ -183,7 +183,7 @@ enum LinwoodGestaltProfileApply { case full, stage, revert }
 // NOTE: GestaltExternalPatchBridge from earlier drafts is superseded by the
 // direct GestaltManager.linwoodPatch staging (this file).
 
-struct ShareSheet: UIViewControllerRepresentable {
+struct LinwoodShareSheet: UIViewControllerRepresentable {
     let items: [Any]
     func makeUIViewController(context: Context) -> UIActivityViewController {
         UIActivityViewController(activityItems: items, applicationActivities: nil)

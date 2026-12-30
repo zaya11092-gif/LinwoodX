@@ -110,7 +110,7 @@ struct GestaltEditorView: View {
                 apply()
             } cancel: { showWriteRisk = false }
         }
-        .fullScreenCover(isPresented: $respringActive) { NeoSpringView() }
+        .fullScreenCover(isPresented: $respringActive) { YumNeoSpringView() }
     }
 
     private func parsedMutation() -> RegionWriter.EditorMutation? {
@@ -148,7 +148,7 @@ struct GestaltEditorView: View {
     }
 }
 
-struct NeoSpringView: View {
+struct YumNeoSpringView: View {
     var body: some View {
         ZStack {
             Color.black.ignoresSafeArea()
